@@ -1,215 +1,138 @@
 ---
 name: design-discovery
-description: Goal-directed design process that derives screens from user goals, not the other way around. Includes user interview mode for gathering requirements through real conversations with the target user (via iMessage, Signal, or email). Use when starting a new app or product, when someone says "let's plan this app," "what should we build," "let's talk to the user," or when a PRD/spec is needed but no design work has happened yet. NOT for visual design, UI polish, or technical architecture — those come after.
+description: Goal-directed design process that derives screens from user goals, not feature lists. Based on Alan Cooper's Goal-Directed Design. Includes competitive teardown, user interview mode (autonomous conversations with real users via messaging), and a structured Goals → Scenarios → Requirements → Modes → Screens pipeline. Use when starting a new app or product, planning what to build, someone says "let's think through the UX," "what should this app do," "interview [person] about [project]," or when a PRD is needed but no design thinking has happened. NOT for visual design, UI components, or technical architecture.
 ---
 
 # Design Discovery
 
-Derive what to build from user goals, not feature lists. Based on Alan Cooper's Goal-Directed Design: **Goals → Scenarios → Requirements → Screens.**
+Derive what to build from user goals. **Goals → Scenarios → Requirements → Modes → Screens.**
 
 ## Two Modes
 
 ### Mode 1: Discovery Session
-Work through the design process with the product owner. Conversational, one phase at a time.
+Work through the process with the product owner. One phase at a time, conversational.
 
-Activate: "Start design discovery for [project]" or "Continue design discovery for [project]"
+Activate: "Start design discovery for [project]"
 
 ### Mode 2: User Interview
-Conduct a real conversation with anyone to gather design input. Builds a goal tree based on the person's role, messages them on their preferred channel, adapts questions based on their responses, and tracks coverage until goals are met.
+Autonomous conversation with a real user to gather design input. See `references/user-interview.md` — **MANDATORY READ before any interview.**
 
 Activate: "Interview [name] as [role] for [project]"
 
-See `references/user-interview.md` for the full interview protocol — goal tree generation, conversation rules, tracking, stop conditions, and output format.
+First message requires human approval. Subsequent messages are autonomous.
 
-**Important:** First message always requires human approval. Subsequent messages are autonomous but can be overridden.
+---
+
+## NEVER Do These
+
+- **NEVER start with features or screens.** If someone says "I need a settings screen," ask "what goal does that serve?" first.
+- **NEVER brainstorm requirements.** Extract them from scenarios. Brainstormed requirements are fantasy; scenario-derived requirements are evidence.
+- **NEVER write user stories in Agile format** ("As a user, I want..."). Write narrative scenarios in plain language. User stories are for dev tickets, not discovery.
+- **NEVER skip straight to wireframes.** Modes come before screens. Screens come from modes. If you don't know the modes, your screens are guesses.
+- **NEVER use design jargon with interview subjects.** No "pain points," "user flows," "information architecture." Talk like a human.
+- **NEVER accept "simple" or "intuitive" as requirements.** Push back: "Simple for who? In what context? At what cognitive load?"
+- **NEVER treat the first answer as the real answer.** First answers are surface-level. The expert insight is in the follow-up: "Tell me more about that." "What happens when that fails?"
+- **NEVER conflate the buyer and the user.** A therapist buying the app has different goals than the patient using it. Map goals for EACH role.
+- **NEVER design for the average case only.** The edge case (2am anxiety spike, low battery, public place) reveals the real requirements. Average-case design produces mediocre products.
 
 ---
 
 ## The Process
 
-### Phase 0: Competitive Teardown (Optional but Recommended)
+### Phase 0: Competitive Teardown
 
-Before defining goals, understand what already exists.
+Before defining goals, understand what exists. For each competitor:
+- Feature matrix — what they actually do
+- App Store 1-star reviews — real pain points from real users (this is gold)
+- What's bloated — features that add complexity without value (your "won't build" list)
+- What's missing — gaps your user has already complained about
+- Their actual user vs your actual user — same person or different?
 
-For each competitor:
-- **What they do well** — features, UX patterns, positioning
-- **What's bloated** — features that add complexity without value
-- **What's missing** — gaps that your user has complained about
-- **Their target user** — are they serving the same person or a different one?
-- **App Store reviews** — 1-star reviews are a goldmine (real pain points from real users)
+**Key insight:** 1-star reviews are more valuable than the competitor's feature list. They tell you what to NOT do.
 
-Output a **Competitive Landscape** doc:
-- Feature matrix (what each app does)
-- Bloat list (what to deliberately NOT copy)
-- Gap list (opportunities)
-- Positioning insight (where you fit that they don't)
-
-Store in Obsidian: `Projects/[Project Name]/Competitive Analysis.md`
+Store: Obsidian `Projects/[Project Name]/Competitive Analysis.md`
 
 ### Phase 1: User Goals
 
-Not features. Not tasks. Goals — what does success look like for this person?
+Three levels, each shapes different decisions:
 
-Three levels:
-- **Life goals** — who do they want to be? ("Someone who manages their OCD, not someone defined by it")
-- **Experience goals** — how do they want to feel using this? ("Quick, not like homework")
-- **End goals** — what do they need to accomplish? ("Log my ERP exercise and move on")
+- **Life goals** → brand, emotional tone, long-term positioning
+- **Experience goals** → interaction design, pacing, density
+- **End goals** → features, screen structure, core loop
 
-The end goal is what drives the product. The life and experience goals shape HOW it works.
+**The trap:** Teams fixate on end goals and build feature lists. Life and experience goals are WHERE THE DIFFERENTIATION LIVES. Two apps can have identical end goals but completely different experience goals — and feel like different products.
 
-**Interview questions for this phase:**
-- What are you doing now to handle this? Walk me through it.
-- What's the most annoying part of how you do it today?
-- When you imagine the perfect version, what's different?
-- How much time do you want to spend on this? (Seconds? Minutes?)
-- What would make you stop using something like this?
-
-**Output:** Goal Statement — "The user wants to [end goal] in a way that feels [experience goal] so they can [life goal]."
+**Output:** Goal Statement: "The user wants to [end goal] in a way that feels [experience goal] so they can [life goal]."
 
 ### Phase 2: Context Scenarios
 
-Write narrative stories — NOT user stories, not flows, real stories in plain language.
+Write narrative stories. Template: *"[Name] is [context]. They [trigger]. They [action]. They [result]. They feel [emotion]."*
 
-Template: *"[Name] is [context]. They [trigger]. They [action]. They [result]. They feel [emotion]."*
+Write scenarios for: daily use, first use, edge case (worst possible moment), return after absence, success (3 months in).
 
-Write scenarios for:
-- **Daily use** — the core loop, the thing they do most
-- **First use** — they just downloaded it, what happens?
-- **Edge case** — worst time to use it (2am anxiety spike, public place, low battery)
-- **Return** — they haven't used it in a week, what brings them back?
-- **Success** — 3 months in, what does "it's working" look like?
-
-Each scenario reveals requirements. Capture them as they emerge — don't wait for a separate phase.
-
-**Interview questions for this phase:**
-- Walk me through the last time you [did the thing]. Where were you? What time?
-- What was going on emotionally when you started?
-- How long did it take? Was that too long?
-- What did you do right after?
-- Has there been a time you wanted to do it but didn't? What got in the way?
-- If you could snap your fingers and it was done, what would "done" look like?
-
-**Output:** 3-5 context scenarios as short narratives
+**The expert move:** Each scenario SIMULTANEOUSLY reveals requirements. Don't wait — capture them as they emerge. A scenario that says "she's on the subway with one hand free" just told you the app needs one-handed operation. That's not a feature request, it's physics.
 
 ### Phase 3: Requirements Extraction
 
-Don't brainstorm requirements. **Extract them from the scenarios.**
+For each scenario ask:
+- What does this moment DEMAND?
+- What would RUIN this moment?
+- What's the MINIMUM needed?
 
-For each scenario, ask:
-- What does this moment DEMAND from the product?
-- What would ruin this moment?
-- What's the minimum the product needs to do here?
-
-Categorize:
-- **Must have** — the scenario breaks without this
-- **Should have** — makes the scenario significantly better
-- **Won't have (v1)** — explicitly excluded, with reason
-
-**Interview questions for this phase:**
-- [Based on a scenario] If you could only do ONE thing in the app, what would it be?
-- What would make this feel like too much? Like too complicated?
-- Is there anything you'd want to see later? Like after a week, a month?
-- Would you ever want to share any of this with anyone? (Therapist, partner?)
-- What's the one thing that would make you delete this app?
-
-**Output:** Requirements list derived from scenarios, categorized
+Categorize as **Must / Should / Won't (v1)**. The "Won't" list is as important as the "Must" list — it's your scope defense.
 
 ### Phase 4: Interaction Framework
 
-Before screens, define the **modes** of the product.
+Define **modes**, not screens. A mode is a state the user is in:
 
-A mode is a state the user is in:
-- "Capture mode" — logging something quickly
-- "Review mode" — looking back at history
-- "Setup mode" — first-time configuration
+| Mode | Mindset | Attention | Primary Action |
+|------|---------|-----------|----------------|
+| Capture | "Log this fast" | Low, distracted | Create entry |
+| Review | "How am I doing?" | Medium, reflective | Browse history |
+| Setup | "Get this working" | High, one-time | Configure |
 
-For each mode:
-- What's the user's mindset?
-- How do they enter/exit this mode?
-- What's the primary action?
-- How much attention do they have?
+Map transitions between modes. THIS IS YOUR APP STRUCTURE. Screens derive from it — not the other way around.
 
-Map how modes connect. This IS your app structure — screens derive from modes.
-
-**Output:** Mode map with transitions
+**The mistake everyone makes:** Designing screens first, then trying to figure out how they connect. That's architecture without a blueprint. Modes first, always.
 
 ### Phase 5: Screen Derivation
 
-Now — and only now — define screens. Each screen exists because a scenario demanded it and a mode contains it.
-
-For each screen:
-- Which scenario does this serve?
-- Which mode is the user in?
+Now — and ONLY now — define screens. For each screen:
+- Which scenario demands it?
+- Which mode contains it?
 - What's the ONE primary action?
 - What can be removed and the scenario still works?
 
-If a screen can't point to a scenario that needs it, kill it.
-
-**Output:** Screen list with scenario justification
+**If a screen can't point to a scenario that needs it, kill it.**
 
 ### Phase 6: Design Principles & Experience
 
-Derive from everything above:
+Derive 3-5 principles FROM the work above. Good principles:
+- Are opinionated ("Speed over completeness" — the opposite is also reasonable)
+- Create tension (choosing one thing means sacrificing another)
+- Are testable (you can audit any screen against them)
 
-**Design Principles** (3-5):
-- Opinionated ("Speed over completeness")
-- Create tension (the opposite is also reasonable)
-- Testable (you can check any design against them)
+See `references/design-principles-examples.md` for examples from Calm, Duolingo, Linear, Things, Headspace — **READ when writing principles to calibrate quality.**
 
-**Experience Definition:**
-- Emotional tone and why
-- Pace (fast/slow) and why
-- What real-world object is this most like?
-- What this must NOT feel like
-
-See `references/design-principles-examples.md` for inspiration.
-
-**Output:** Design principles + experience brief
+Define experience: emotional tone, pace, density, what real-world object is this like, what this must NOT feel like.
 
 ---
 
-## User Interview Mode
+## Deliverable
 
-Full protocol in `references/user-interview.md`. Key points:
+Save to Obsidian `Projects/[Project Name]/Design Discovery.md`:
 
-- Goal tree is generated dynamically based on the person's **role** (end user, domain expert, stakeholder, potential customer)
-- One question at a time, follow the thread, match their energy
-- Track coverage live, stop when goals are met or fatigue signals appear
-- First message requires Sam's approval; rest is autonomous
-- Output: structured interview summary with direct quotes, fed into design discovery phases
-
----
-
-## Final Deliverable
-
-Save to `docs/DESIGN_DISCOVERY.md`:
-
-```markdown
+```
 # Design Discovery: [Product Name]
-
-## User Goals
-[Goal statement + supporting evidence/quotes]
-
-## Context Scenarios
-[3-5 narratives]
-
-## Requirements
-[Extracted from scenarios, categorized]
-
-## Interaction Framework
-[Modes and transitions]
-
-## Screens
-[Derived from scenarios + modes]
-
-## Design Principles
-[3-5 principles with rationale]
-
+## Competitive Landscape
+## User Goals (with evidence)
+## Context Scenarios (3-5 narratives)
+## Requirements (extracted, categorized)
+## Interaction Framework (modes + transitions)
+## Screens (derived, with scenario justification)
+## Design Principles (3-5 with rationale)
 ## Experience Definition
-[Tone, pace, physicality, anti-patterns]
-
-## User Research Notes
-[Interview quotes, observations, surprises]
+## User Research Notes (interview quotes, observations)
 ```
 
-This document feeds into: PRD → Architecture → UX Spec
+This feeds into: PRD → Architecture → UX Spec
